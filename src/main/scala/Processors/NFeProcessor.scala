@@ -86,6 +86,7 @@ object NFeProcessor {
       $"parsed.NFe.infNFe.emit.IE".as("emit_ie"),
       $"parsed.NFe.infNFe.emit.IEST".as("emit_iest"),
       $"parsed.NFe.infNFe.emit.IM".as("emit_im"),
+      $"parsed.NFe.infNFe.emit.ISUFEmit".as("emit_isufemit"),
       $"parsed.NFe.infNFe.emit.enderEmit.CEP".as("enderemit_cep"),
       $"parsed.NFe.infNFe.emit.enderEmit.UF".as("enderemit_uf"),
       $"parsed.NFe.infNFe.emit.enderEmit.cMun".as("enderemit_cmun"),
@@ -120,6 +121,7 @@ object NFeProcessor {
       $"parsed.NFe.infNFe.exporta.xLocExporta".as("exporta_xlocexporta"),
       $"parsed.NFe.infNFe.ide.dhEmi".as("ide_dhemi"),
       $"parsed.NFe.infNFe.ide.cDV".as("ide_cdv"),
+      $"parsed.NFe.infNFe.ide.cIndOp".as("ide_cindop"),
       $"parsed.NFe.infNFe.ide.indBemMovelUsado".as("ide_indBemMovelUsado"),
       $"parsed.NFe.infNFe.ide.cMunFGIBS".as("ide_cMunFGIBS"),
       $"parsed.NFe.infNFe.ide.cMunFG".as("ide_cmunfg"),
@@ -133,6 +135,7 @@ object NFeProcessor {
       $"parsed.NFe.infNFe.ide.gCompraGov.pRedutor".as("gCompraGov_pRedutor"),
       $"parsed.NFe.infNFe.ide.gCompraGov.tpEnteGov".as("gCompraGov_tpEnteGov"),
       $"parsed.NFe.infNFe.ide.gCompraGov.tpOperGov".as("gCompraGov_tpOperGov"),
+      $"parsed.NFe.infNFe.ide.gCompraGov.refDFeAnt".as("gCompraGov_refDFeAnt"),
       $"parsed.NFe.infNFe.ide.gPagAntecipado.refNFe".as("gPagAntecipado_refNFe"),
       $"parsed.NFe.infNFe.ide.idDest".as("ide_iddest"),
       $"parsed.NFe.infNFe.ide.indFinal".as("ide_indfinal"),
@@ -150,6 +153,16 @@ object NFeProcessor {
       $"parsed.NFe.infNFe.ide.verProc".as("ide_verproc"),
       $"parsed.NFe.infNFe.ide.xJust".as("ide_xjust"),
       $"parsed.NFe.infNFe.ide.NFref".as("ide_nfref"),
+      $"parsed.NFe.infNFe.cana.deduc".as("cana_deduc"), // Array de structs
+      $"parsed.NFe.infNFe.cana.forDia".as("cana_forDia"), // Array de structs
+      $"parsed.NFe.infNFe.cana.qTotAnt".as("cana_qTotAnt"),
+      $"parsed.NFe.infNFe.cana.qTotGer".as("cana_qTotGer"),
+      $"parsed.NFe.infNFe.cana.qTotMes".as("cana_qTotMes"),
+      $"parsed.NFe.infNFe.cana.ref".as("cana_ref"),
+      $"parsed.NFe.infNFe.cana.safra".as("cana_safra"),
+      $"parsed.NFe.infNFe.cana.vFor".as("cana_vFor"),
+      $"parsed.NFe.infNFe.cana.vLiqFor".as("cana_vLiqFor"),
+      $"parsed.NFe.infNFe.cana.vTotDed".as("cana_vTotDed"),
       $"parsed.NFe.infNFe.retirada.CEP".as("retirada_cep"),
       $"parsed.NFe.infNFe.retirada.CNPJ".as("retirada_cnpj"),
       $"parsed.NFe.infNFe.retirada.CPF".as("retirada_cpf"),
@@ -276,7 +289,9 @@ object NFeProcessor {
       $"parsed.NFe.infNFe.infRespTec.hashCSRT".as("infresptec_hashcsrt"),
       $"parsed.NFe.infNFe.infRespTec.idCSRT".as("infresptec_idcsrt"),
       $"parsed.NFe.infNFe.infRespTec.xContato".as("infresptec_xcontato"),
-      $"parsed.NFe.infNFe.infSolicNFF.xSolic".as("infsolicnff_xsolic")// ===== NOVOS CAMPOS =====
+      $"parsed.NFe.infNFe.infSolicNFF.xSolic".as("infsolicnff_xsolic"),
+      $"parsed.NFe.infNFeSupl.qrCode".as("infNFeSupl_qrCode"),
+      $"parsed.NFe.infNFeSupl.urlChave".as("infNFeSupl_urlChave")
     )
   }
 }

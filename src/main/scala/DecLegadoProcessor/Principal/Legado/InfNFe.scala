@@ -49,8 +49,8 @@ object InfNFe {
     }.toList
 
     anoMesList.foreach { anoMes =>
-//      val parquetPath = s"/datalake/bronze/sources/dbms/legado/dec/nfe_diario"
-      val parquetPath = s"/datalake/bronze/sources/dbms/dec/diario/nfe/year=2026/month=05"
+    //  val parquetPath = s"/datalake/bronze/sources/dbms/legado/dec/nfe_diario"
+      val parquetPath = s"/datalake/bronze/sources/dbms/dec/diario/nfe/year=2026/month=11"
       // Registrar o horário de início da iteração
       val startTime = LocalDateTime.now()
       println(s"Início da iteração para $anoMes: $startTime")
