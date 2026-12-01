@@ -42,14 +42,14 @@ object Bpe {
     import spark.implicits._
 
     // Obter o esquema da classe CTeOSSchema
-    val schema = BPeSchema.createSchema()    // Lista de anos com base nas variáveis externas
+    val schema = BPeSchema.createSchema() // Lista de anos com base nas variáveis externas
     // Lista de meses com base nas variáveis externas
     val anoMesList = (mesInicio to mesFim).map { month =>
       f"$ano${month}%02d"
     }.toList
 
     anoMesList.foreach { anoMes =>
-      //  val parquetPath = "/datalake/bronze/sources/dbms/legado/dec/bpe_diario/"
+      // val parquetPath = "/datalake/bronze/sources/dbms/legado/dec/bpe_diario/"
        val parquetPath = s"/datalake/bronze/sources/dbms/dec/diario/bpe/year=2026/month=11"
 
       // Registrar o horário de início da iteração

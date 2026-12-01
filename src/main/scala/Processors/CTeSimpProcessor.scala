@@ -85,6 +85,11 @@ object CTeSimpProcessor {
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS00.vBC".as("icms_vBC"),
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS00.vICMS".as("icms_vICMS"),
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS45.CST".as("icms45_CST"),
+      $"parsed.CTeSimp.infCte.imp.ICMS.ICMS60.CST".as("icms60_CST"),
+      $"parsed.CTeSimp.infCte.imp.ICMS.ICMS60.pICMSSTRet".as("icms60_pICMSSTRet"),
+      $"parsed.CTeSimp.infCte.imp.ICMS.ICMS60.vBCSTRet".as("icms60_vBCSTRet"),
+      $"parsed.CTeSimp.infCte.imp.ICMS.ICMS60.vCred".as("icms60_vCred"),
+      $"parsed.CTeSimp.infCte.imp.ICMS.ICMS60.vICMSSTRet".as("icms60_vICMSSTRet"),
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS90.CST".as("icms90_CST"),
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS90.pICMS".as("icms90_pICMS"),
       $"parsed.CTeSimp.infCte.imp.ICMS.ICMS90.vBC".as("icms90_vBC"),
@@ -127,6 +132,7 @@ object CTeSimpProcessor {
       $"parsed.CTeSimp.infCte.infRespTec.xContato".as("respTec_xContato"),
       $"parsed.CTeSimp.infCte.infCarga.xOutCat".as("xOutCat"),
       $"parsed.CTeSimp.infCte.toma.CNPJ".as("toma_CNPJ"),
+      $"parsed.CTeSimp.infCte.toma.CPF".as("toma_CPF"),
       $"parsed.CTeSimp.infCte.toma.IE".as("toma_IE"),
       $"parsed.CTeSimp.infCte.toma.enderToma.CEP".as("toma_CEP"),
       $"parsed.CTeSimp.infCte.toma.enderToma.UF".as("toma_UF"),
@@ -144,7 +150,8 @@ object CTeSimpProcessor {
       $"parsed.CTeSimp.infCte.toma.xNome".as("toma_xNome"),
       $"parsed.CTeSimp.infCte.total.vTPrest".as("vTPrest"),
       $"parsed.CTeSimp.infCte.total.vTotDFe".as("vTotDFe"),
-      $"parsed.CTeSimp.infCte.total.vTRec".as("vTRec")
+      $"parsed.CTeSimp.infCte.total.vTRec".as("vTRec"),
+      $"parsed.CTeSimp.infCte.infCteSub.chCte".as("infCteSub_chCte")
     )
   }
 }
