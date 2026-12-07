@@ -30,7 +30,7 @@ import org.apache.spark.sql.functions._
 
 import java.time.LocalDateTime
 
-object InfNFCeIBS {
+object InfNFCe {
   // Variáveis externas para o intervalo de meses e ano de processamento
   val ano = 2025
   val mesInicio = 3
@@ -49,7 +49,8 @@ object InfNFCeIBS {
     }.toList
 
     anoMesList.foreach { anoMes =>
-      val parquetPath = s"/datalake/bronze/sources/dbms/dec/diario/nfce/year=2026/month=03"
+      //   val parquetPath = s"/datalake/bronze/sources/dbms/legado/dec/nfce_diario/year=2026"
+      val parquetPath = s"/datalake/bronze/sources/dbms/dec/diario/nfce/year=2026/month=12"
       // Registrar o horário de início da iteração
       val startTime = LocalDateTime.now()
       println(s"Início da iteração para $anoMes: $startTime")

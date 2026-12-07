@@ -42,8 +42,8 @@ object NFCeMap {
       val documento = "nfce"
       val tag = "nfeProc"
       val ano = "2026"
-      val mesInicio = 3
-      val mesFim = 4
+      val mesInicio = 10
+      val mesFim = 11
 
       var dfAcumulado: DataFrame = null
 

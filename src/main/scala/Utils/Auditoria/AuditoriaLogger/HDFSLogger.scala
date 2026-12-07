@@ -109,11 +109,11 @@ object AuditoriaLogger {
   def main(args: Array[String]): Unit = {
     // Default values if not provided in args
     var year = "2026"
-    var month = "11"
+    var month = "12"
     var anoInicio = 2026
-    var mesInicio = 11
+    var mesInicio = 12
     var anoFim = 2026
-    var mesFim = 11
+    var mesFim = 12
 
     // Parse arguments if provided
     if (args.length >= 6) {

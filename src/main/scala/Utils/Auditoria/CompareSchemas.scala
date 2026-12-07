@@ -27,8 +27,8 @@ object CompareSchemas {
           |Exemplo:
           |
           |spark-submit ... Utils.CompareSchemas \
-          |  /datalake/prata/sources/dbms/dec/bpe/BPe\
-          |  /datalake/prata/sources/dbms/dec/bpe/BPe2
+          |  /datalake/prata/sources/dbms/dec/nfce/infNFCe/
+          |  /datalake/prata/sources/dbms/dec/nfce/infNFCe2/
           |
           |======================================================================
           |""".stripMargin
@@ -682,4 +682,4 @@ object CompareSchemas {
   }
 }
 
-//CompareSchemas.main(Array( "/datalake/prata/sources/dbms/dec/bpe/BPe", "/datalake/prata/sources/dbms/dec/bpe/BPe2"))
+//CompareSchemas.main(Array( "/datalake/prata/sources/dbms/dec/nfce/infNFCe/", "/datalake/prata/sources/dbms/dec/nfce/infNFCe2"))
