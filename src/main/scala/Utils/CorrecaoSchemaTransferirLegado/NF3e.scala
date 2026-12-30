@@ -1,4 +1,4 @@
-//package Utils.CorrecaoSchemaTransferirLegado
+///*package Utils.CorrecaoSchemaTransferirLegado
 //
 //import org.apache.spark.sql.functions.{col, substring}
 //import org.apache.spark.sql.types.{IntegerType, StringType}
@@ -75,4 +75,4 @@
 //    }
 //  }
 //}
-////NF3e.main(Array())
+////NF3e.main(Array())*/

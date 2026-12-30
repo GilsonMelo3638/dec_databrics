@@ -295,6 +295,14 @@ object ExternalTableCreatorApp {
       ),
 
       (
+        "nfse",
+        "hdfs:///datalake/prata/sources/dbms/dec/nfse",
+        List(
+          "NFSe"
+        )
+      ),
+
+      (
         "cte",
         "hdfs:///datalake/prata/sources/dbms/dec/cte",
         List(

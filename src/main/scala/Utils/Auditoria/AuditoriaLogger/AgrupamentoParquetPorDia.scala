@@ -43,6 +43,7 @@ object AgrupamentoParquetPorDia {
         "mdfe",
         "mdfe_cancelamento",
         "mdfe_evento",
+        "nfse",
         "nf3e",
         "nf3e_cancelamento",
         "nf3e_evento",

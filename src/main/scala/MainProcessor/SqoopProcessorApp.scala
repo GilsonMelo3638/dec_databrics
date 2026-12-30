@@ -40,6 +40,7 @@ object SqoopProcessorApp {
         ("MDFe", "NSU"),
         ("NFSe", "NSU"),
         ("NF3e", "NSU"),
+        ("NFSe", "NSU"),
         ("NFCom", "NSU")
       )
 
@@ -61,6 +62,7 @@ object SqoopProcessorApp {
       BPeTAProcessor.process(spark)
       MDFeProcessor.process(spark)
       NF3eProcessor.process(spark)
+      NFSeProcessor.process(spark)
       CTeProcessor.process(spark)
       CTeSimpProcessor.process(spark)
       CTeOSProcessor.process(spark)

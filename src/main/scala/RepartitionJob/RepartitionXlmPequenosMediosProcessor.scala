@@ -33,6 +33,7 @@ object RepartitionXlmPequenosMediosProcessor {
       ("/datalake/prata/sources/dbms/dec/bpe/BPeTA"),
       ("/datalake/prata/sources/dbms/dec/mdfe/MDFe"),
       ("/datalake/prata/sources/dbms/dec/nf3e/NF3e"),
+      ("/datalake/prata/sources/dbms/dec/nfse/NFSe"),
       ("/datalake/prata/sources/dbms/dec/nfcom/NFCom")
     )
     basePaths.foreach { path =>

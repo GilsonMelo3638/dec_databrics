@@ -224,10 +224,15 @@ abstract class DocumentProcessor(
 
           val selectedDF = generateSelectedDF(parsedDF)
 
+          val posicaoInicial = prataDocumento match {
+            case "NFSe" => 37
+            case _      => 3
+          }
+
           val selectedDFComParticao =
             selectedDF.withColumn(
               "chave_particao",
-              substring(col("chave"), 3, 4)
+              substring(col("chave"), posicaoInicial, 4)
             )
 
           val repartitionedDF =
@@ -414,6 +419,23 @@ object NF3eProcessor
   : org.apache.spark.sql.DataFrame = {
 
     Processors.NF3eProcessor.generateSelectedDF(parsedDF)
+  }
+}
+
+
+object NFSeProcessor
+  extends DocumentProcessor("nfse", "NFSe", "NSU", "NSU") {
+
+  override def createSchema()
+  : org.apache.spark.sql.types.StructType =
+    Schemas.NFSeSchema.createSchema()
+
+  override def generateSelectedDF(
+                                   parsedDF: org.apache.spark.sql.DataFrame
+                                 )(implicit spark: SparkSession)
+  : org.apache.spark.sql.DataFrame = {
+
+    Processors.NFSeProcessor.generateSelectedDF(parsedDF)
   }
 }
 

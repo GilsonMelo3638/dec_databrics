@@ -34,6 +34,7 @@ object UltimaPastaHDFS {
       "/datalake/bronze/sources/dbms/dec/processamento/nfe/processado",
       "/datalake/bronze/sources/dbms/dec/processamento/bpe/processado",
       "/datalake/bronze/sources/dbms/dec/processamento/mdfe/processado",
+      "/datalake/bronze/sources/dbms/dec/processamento/nfse/processado",
       "/datalake/bronze/sources/dbms/dec/processamento/nf3e/processado",
       "/datalake/bronze/sources/dbms/dec/processamento/cte/processado",
       "/datalake/bronze/sources/dbms/dec/processamento/nfcom/processado",

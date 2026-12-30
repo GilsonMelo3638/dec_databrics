@@ -5,8 +5,6 @@ import org.apache.spark.sql.types._
 object NFSeSchema {
   def createSchema(): StructType = {
     new StructType()
-      .add("NFSe",
-        new StructType()
         .add("_versao", StringType, true)
         .add("_xmlns", StringType, true)
         .add("infNFSe", new StructType()
@@ -385,6 +383,6 @@ object NFSeSchema {
           .add("xNBS", StringType, true)
           .add("xOutInf", StringType, true)
           .add("xTribMun", StringType, true)
-          .add("xTribNac", StringType, true), true))
+          .add("xTribNac", StringType, true), true)
   }
 }

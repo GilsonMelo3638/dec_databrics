@@ -3,6 +3,7 @@ package Utils.Auditoria.AuditoriaLogger
 import org.apache.hadoop.fs.{FSDataOutputStream, FileSystem, Path}
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions.col
+import java.time.{DayOfWeek, LocalDate, ZoneId}
 
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -157,8 +158,25 @@ object AuditoriaLogger {
       processarTodosDocumentos(spark, year, month)
 
       // Processa NFE e NFCE
-      HDFSLogger.log(s"Iniciando processamento de NFE/NFCE para período: $anoInicio/$mesInicio a $anoFim/$mesFim")
-      processarNFeNFCE(spark, anoInicio, mesInicio, anoFim, mesFim)
+      // Processa NFE e NFCE somente aos domingos
+      val hoje = LocalDate.now(ZoneId.of("America/Sao_Paulo"))
+
+      if (hoje.getDayOfWeek == DayOfWeek.SUNDAY) {
+
+        HDFSLogger.log(
+          s"Iniciando processamento de NFE/NFCE para período: $anoInicio/$mesInicio a $anoFim/$mesFim"
+        )
+
+        processarNFeNFCE(spark, anoInicio, mesInicio, anoFim, mesFim)
+
+      } else {
+
+        HDFSLogger.log(
+          s"Processamento de NFE/NFCE não executado. " +
+            s"Hoje é ${hoje.getDayOfWeek}. Execução permitida somente aos domingos."
+        )
+
+      }
 
       HDFSLogger.log("Processo de auditoria concluído com sucesso")
 
@@ -183,6 +201,7 @@ object AuditoriaLogger {
       ("/datalake/bronze/sources/dbms/dec/diario/cte/", "/datalake/prata/sources/dbms/dec/cte/CTe/", Some(57), Some("<cteProc"), "CHAVE"),
       ("/datalake/bronze/sources/dbms/dec/diario/cte/", "/datalake/prata/sources/dbms/dec/cte/CTeOS/", Some(67), None, "CHAVE"),
       ("/datalake/bronze/sources/dbms/dec/diario/cte/", "/datalake/prata/sources/dbms/dec/cte/GVTe/", Some(64), None, "CHAVE"),
+      ("/datalake/bronze/sources/dbms/dec/diario/nfse/", "/datalake/prata/sources/dbms/dec/nfse/NFSe/", None, None, "CHAVE"),
       ("/datalake/bronze/sources/dbms/dec/diario/nf3e/", "/datalake/prata/sources/dbms/dec/nf3e/NF3e/", None, None, "CHAVE"),
       ("/datalake/bronze/sources/dbms/dec/diario/nfcom/", "/datalake/prata/sources/dbms/dec/nfcom/NFCom/", None, None, "CHAVE"),
       ("/datalake/bronze/sources/dbms/dec/diario/bpe_cancelamento/", "/datalake/prata/sources/dbms/dec/bpe/cancelamento/", None, None, "NSU"),
