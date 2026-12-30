@@ -48,6 +48,7 @@ object diarioGenerico {
         case "CTe" => s"$targetDirBase/cte/processado/$anoMesDia"
         case "MDFe" => s"$targetDirBase/mdfe/processado/$anoMesDia"
         case "NF3e" => s"$targetDirBase/nf3e/processado/$anoMesDia"
+        case "NFSe" => s"$targetDirBase/nfse/processado/$anoMesDia"
         case "NFCom" => s"$targetDirBase/nfcom/processado/$anoMesDia"
         case _ => throw new IllegalArgumentException(s"Tipo de documento não suportado: $documentType")
       }
@@ -133,7 +134,18 @@ object diarioGenerico {
         FROM DEC_DFE_NF3E f
         WHERE DHPROC BETWEEN TO_DATE('$dataInicial', 'DD/MM/YYYY HH24:MI:SS') AND TO_DATE('$dataFinal', 'DD/MM/YYYY HH24:MI:SS')
       """
-
+        case "NFSe" =>
+          s"""
+        SELECT NSU,
+        REPLACE(REPLACE(XMLSERIALIZE(document f.XML_DOCUMENTO.extract('//NFSe', 'xmlns=\"http://www.sped.fazenda.gov.br/nfse\"') AS CLOB), CHR(10), ' '), CHR(13), ' ') AS XML_DOCUMENTO_CLOB,
+              f.NNFSE, f.CSTAT, f.CHAVE,
+              TO_CHAR(f.DHRECBTO, 'DD/MM/YYYY HH24:MI:SS') AS DHRECBTO,
+              TO_CHAR(f.DHEMI, 'DD/MM/YYYY HH24:MI:SS') AS DHEMI,
+              TO_CHAR(f.DHPROC, 'DD/MM/YYYY HH24:MI:SS') AS DHPROC,
+              f.EMITENTE, f.UF_EMITENTE, f.DESTINATARIO, f.UF_DESTINATARIO
+        FROM ADMDEC.DEC_DFE_NFSE f
+        WHERE DHPROC BETWEEN TO_DATE('$dataInicial', 'DD/MM/YYYY HH24:MI:SS') AND TO_DATE('$dataFinal', 'DD/MM/YYYY HH24:MI:SS')
+      """
         case "NFCom" =>
           s"""
         SELECT NSU,
@@ -195,4 +207,3 @@ object diarioGenerico {
     }
   }
 }
-//diarioGenerico.main(Array())

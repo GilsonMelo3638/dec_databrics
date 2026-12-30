@@ -38,6 +38,7 @@ object SqoopProcessorApp {
         ("BPe", "NSU"),
         ("CTe", "NSUSVD"),
         ("MDFe", "NSU"),
+        ("NFSe", "NSU"),
         ("NF3e", "NSU"),
         ("NFCom", "NSU")
       )

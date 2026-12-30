@@ -7,6 +7,8 @@ import java.io.{BufferedReader, InputStreamReader}
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import scala.collection.mutable.ArrayBuffer
+import java.time.{Duration, LocalDateTime}
+import java.time.format.DateTimeFormatter
 
 object GeradorResumoAuditoria {
 
@@ -91,12 +93,29 @@ object GeradorResumoAuditoria {
     val formatter =
       DateTimeFormatter.ofPattern("yyyyMMdd")
 
+    // Controle do tempo de execução do log
+    var inicioLog: Option[LocalDateTime] = None
+    var fimLog: Option[LocalDateTime] = None
+
+    val formatterDataHora =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")
+
     try {
 
       var linha =
         reader.readLine()
 
       while (linha != null) {
+
+        // Identifica o horário registrado em cada linha do log
+        extractTimestamp(linha).foreach { horario =>
+
+          if (inicioLog.isEmpty) {
+            inicioLog = Some(horario)
+          }
+
+          fimLog = Some(horario)
+        }
 
         //
         // Diretório atual
@@ -343,7 +362,49 @@ object GeradorResumoAuditoria {
 
       erros.distinct.foreach(println)
     }
+    // Calcula o tempo total de execução
+    val tempoTotal = for {
+      inicio <- inicioLog
+      fim    <- fimLog
+    } yield Duration.between(inicio, fim)
 
+    println()
+    println("------------------------------------------------------------")
+    println("TEMPO DE EXECUÇÃO")
+    println("------------------------------------------------------------")
+
+    println(
+      s"Início da execução : ${
+        inicioLog.map(_.format(formatterDataHora))
+          .getOrElse("Não identificado")
+      }"
+    )
+
+    println(
+      s"Fim da execução    : ${
+        fimLog.map(_.format(formatterDataHora))
+          .getOrElse("Não identificado")
+      }"
+    )
+
+    tempoTotal match {
+
+      case Some(duracao) =>
+
+        val segundos = duracao.getSeconds
+
+        val horas = segundos / 3600
+        val minutos = (segundos % 3600) / 60
+        val segundosRestantes = segundos % 60
+
+        println(
+          f"Tempo total        : $horas%02d:$minutos%02d:$segundosRestantes%02d"
+        )
+
+      case None =>
+
+        println("Tempo total        : Não identificado")
+    }
     //
     // RESUMO FINAL
     //
@@ -363,6 +424,37 @@ object GeradorResumoAuditoria {
 
     println()
     println("============================================================")
+  }
+
+  // Extrai data e hora do início de cada linha do log
+  private def extractTimestamp(
+                                linha: String
+                              ): Option[LocalDateTime] = {
+
+    val regex =
+      """(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:[.,]\d{1,9})?)""".r
+
+    regex.findFirstMatchIn(linha).flatMap { matchTimestamp =>
+
+      try {
+
+        val dataHora =
+          matchTimestamp.group(1)
+            .replace(' ', 'T')
+            .replace(',', '.')
+
+        Some(
+          LocalDateTime.parse(
+            dataHora,
+            DateTimeFormatter.ISO_LOCAL_DATE_TIME
+          )
+        )
+
+      } catch {
+
+        case _: Exception => None
+      }
+    }
   }
 
   private def extrairNumero(
